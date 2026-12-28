@@ -5,7 +5,7 @@ Question answering over Orcasound's blog posts and projects, using retrieval-aug
 ## Status
 
 - [x] Chunk the exported documents
-- [ ] Embed the chunks and load them into Neon
+- [x] Embed the chunks and load them into Neon
 - [ ] Test retrieval in a notebook
 - [ ] Generate answers with an LLM
 - [ ] Serve answers with FastAPI
@@ -20,7 +20,7 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
    uv sync
    ```
 
-2. Create your `.env` file, then fill in the values:
+2. Create your `.env` file, then fill in `DATABASE_URL` (from [Neon](https://console.neon.tech)) and `OPENAI_API_KEY`:
 
    ```sh
    cp .env.example .env
@@ -36,12 +36,19 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
 
    This reads `data/chunks-input.json` and writes `data/chunks.json`.
 
+5. Embed the chunks and load them into Neon:
+
+   ```sh
+   uv run python -m ingest.load
+   ```
+
+   This creates the `chunks` table if needed and replaces everything in it.
+
 ## Updating
 
-The chunks don't update on their own. Rebuild them when:
+The chunks and the database don't update on their own. Update them when:
 
-- **Posts or projects change in Sanity:** repeat steps 3 and 4 of the setup.
-- **`ingest/extract.groq` changes:** repeat steps 3 and 4.
-- **`rag/chunk.py` changes:** repeat step 4 only.
-
-Otherwise, you can keep using the existing `data/chunks.json`.
+- **Posts or projects change in Sanity:** repeat steps 3 to 5 of the setup.
+- **`ingest/extract.groq` changes:** repeat steps 3 to 5.
+- **`rag/chunk.py` changes:** repeat steps 4 and 5.
+- **The embedding model changes:** update `rag/config.py` and repeat step 5. If the vector size also changes, update `schema.sql` and drop the `chunks` table first.

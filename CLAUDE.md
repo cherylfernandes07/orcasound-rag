@@ -2,34 +2,36 @@
 
 Question answering (RAG) over Orcasound's published blog posts and projects. The content comes from the Sanity dataset behind the Orcasound site, whose code is in a separate repo, `orcahome`. Keep RAG files out of `orcahome`.
 
-## Current state (2026-12-27)
+## Current state (2026-12-28)
 
 Done:
 - `ingest/extract.groq`: Sanity query for published blog posts and projects.
 - `rag/chunk.py`: turns `data/chunks-input.json` into `data/chunks.json` (111 documents, 266 chunks, largest 3,854 characters). Ported from a JavaScript version, with identical output.
+- `schema.sql`, `rag/config.py`, `rag/embed.py`, `ingest/load.py`: embed the chunks and load them into Neon (266 rows loaded).
 
-Next: load the chunks into Neon with embeddings (step 2 below).
+Next: `rag/retrieval.py` and the notebook (step 3 below).
 
 ## Commands
 
 - `uv sync`: install (Python 3.12+)
 - `uv run python -m rag.chunk`: rebuild `data/chunks.json`
+- `uv run python -m ingest.load`: re-embed all chunks and replace the Neon table's contents
 
 ## Planned structure
 
 Shared logic lives in `rag/`. The notebook, loader and API import from it, so don't put reusable logic in notebook cells. Create files when their step is reached.
 
-- `rag/`: `chunk.py` (exists), `config.py`, `embed.py`, `retrieval.py`, `llm.py`
-- `ingest/`: `extract.groq` (exists), `load.py`
+- `rag/`: `chunk.py`, `config.py`, `embed.py` (exist), `retrieval.py`, `llm.py`
+- `ingest/`: `extract.groq`, `load.py` (exist)
 - `notebooks/explore.ipynb`: try questions and inspect the retrieved chunks
 - `eval/questions.json`: test questions and the pages that should come back
 - `api/main.py`: FastAPI, `POST /ask`
-- `schema.sql`: Neon table
+- `schema.sql` (exists): Neon table, applied by the loader
 
 ## Build order
 
 1. Chunker (done)
-2. `schema.sql`, `rag/embed.py`, `ingest/load.py`: embed the chunks and load them into Neon with pgvector
+2. `schema.sql`, `rag/embed.py`, `ingest/load.py`: embed the chunks and load them into Neon with pgvector (done)
 3. `rag/retrieval.py` and the notebook: test 15-20 real questions before adding an LLM
 4. `rag/llm.py`: answer only from the retrieved chunks, with links, or say it doesn't know
 5. `api/main.py`: a thin layer over `rag/`
@@ -47,7 +49,6 @@ Possible later: keyword search alongside vectors (for names like "J35"), a chat 
 ## Still open: ask the user
 
 - LLM: a Claude Sonnet model was suggested, not confirmed.
-- Whether the Neon project is set up yet (planned for after the repo is pushed to GitHub).
 - Whether the GitHub repo will be public or private.
 - Whether this is a portfolio project or meant for the live Orcasound site.
 
