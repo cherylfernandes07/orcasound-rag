@@ -12,19 +12,36 @@ Question answering over Orcasound's blog posts and projects, using retrieval-aug
 
 ## Setup
 
-Requires [uv](https://docs.astral.sh/uv/).
+Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
 
-```sh
-uv sync
-```
+1. Install the project:
 
-## Chunking
+   ```sh
+   uv sync
+   ```
 
-1. Run `ingest/extract.groq` against the Sanity dataset and save the result as `data/chunks-input.json`.
-2. Run:
+2. Create your `.env` file, then fill in the values:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+3. Run the query in `ingest/extract.groq` against the Sanity dataset and save the result as `data/chunks-input.json`. Create the `data/` folder if it doesn't exist; it is not committed, because everything in it can be regenerated.
+
+4. Build the chunks:
 
    ```sh
    uv run python -m rag.chunk
    ```
 
-This writes `data/chunks.json`. The `data/` folder is not committed, because everything in it can be regenerated.
+   This reads `data/chunks-input.json` and writes `data/chunks.json`.
+
+## Updating
+
+The chunks don't update on their own. Rebuild them when:
+
+- **Posts or projects change in Sanity:** repeat steps 3 and 4 of the setup.
+- **`ingest/extract.groq` changes:** repeat steps 3 and 4.
+- **`rag/chunk.py` changes:** repeat step 4 only.
+
+Otherwise, you can keep using the existing `data/chunks.json`.

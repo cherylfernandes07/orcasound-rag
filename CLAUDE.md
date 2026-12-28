@@ -39,15 +39,15 @@ Possible later: keyword search alongside vectors (for names like "J35"), a chat 
 ## Decided
 
 - Store vectors in Neon; serve with FastAPI; explore in a notebook first.
+- Embedding model: OpenAI `text-embedding-3-small` (1,536 dimensions), which sets the table's vector size.
 - `data/` is not committed. It is generated from Sanity.
 - Links are kept in `metadata.links`, not in the embedded text, where they were 31% of all characters.
 - Long blocks are split at sentences or newlines. There is no overlap between chunks; add it only if retrieval tests show a need.
 
 ## Still open: ask the user
 
-- Embedding model: OpenAI `text-embedding-3-small` (1,536 dimensions) was suggested, not confirmed. The table's vector size depends on it.
 - LLM: a Claude Sonnet model was suggested, not confirmed.
-- Whether a Neon project exists yet.
+- Whether the Neon project is set up yet (planned for after the repo is pushed to GitHub).
 - Whether the GitHub repo will be public or private.
 - Whether this is a portfolio project or meant for the live Orcasound site.
 
