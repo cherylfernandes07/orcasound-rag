@@ -11,6 +11,9 @@ DATA_DIR = ROOT_DIR / "data"
 EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_DIMENSIONS = 1536  # must match the vector size in schema.sql
 
+# Metadata stores relative URLs such as /blog/...
+SITE_URL = "https://www.orcasound.net"
+
 load_dotenv(ROOT_DIR / ".env")
 
 

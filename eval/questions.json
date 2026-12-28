@@ -1,0 +1,128 @@
+[
+  {
+    "question": "What sounds do gray whales make?",
+    "expected": [
+      "/projects/gray-whale-call-catalog"
+    ]
+  },
+  {
+    "question": "Why do some gray whales feed in Puget Sound?",
+    "expected": [
+      "/projects/gray-whale-call-catalog"
+    ]
+  },
+  {
+    "question": "Where can I hear examples of humpback whale calls?",
+    "expected": [
+      "/projects/humpback-catalogue"
+    ]
+  },
+  {
+    "question": "When were humpbacks first recorded in Puget Sound?",
+    "expected": [
+      "/blog/first-recording-of-humpback-calls-in-puget-sound"
+    ]
+  },
+  {
+    "question": "What do orca clicks sound like, and are there examples?",
+    "expected": [
+      "/projects/srkw-click-catalog"
+    ]
+  },
+  {
+    "question": "Has a sperm whale ever been heard in the Salish Sea?",
+    "expected": [
+      "/blog/after-3-decades-sperm-whale-heard-in-the-salish-sea",
+      "/blog/sperm-whale-echolocation-clicks-heard-50-kilometers-away-within-the-salish-sea"
+    ]
+  },
+  {
+    "question": "What does it sound like when Bigg's killer whales hunt?",
+    "expected": [
+      "/blog/biggs-bangs-the-sound-of-marine-mammal-death-heard-live"
+    ]
+  },
+  {
+    "question": "Tell me about J59",
+    "expected": [
+      "/blog/underwater-baby-shower-listen-to-j-pod-with-new-calf-j59"
+    ]
+  },
+  {
+    "question": "Who was Ruffles?",
+    "expected": [
+      "/blog/echoes-of-oldest-j-pod-male-ruffles-j1"
+    ]
+  },
+  {
+    "question": "What happened with L90 and her calf?",
+    "expected": [
+      "/blog/l90-and-her-new-calf-vocalize-echolocate-alone"
+    ]
+  },
+  {
+    "question": "Why did the Orcasound Lab hydrophone stop working in 2026?",
+    "expected": [
+      "/blog/what-killed-the-hydrophone-this-time"
+    ]
+  },
+  {
+    "question": "Where is the Bush Point hydrophone?",
+    "expected": [
+      "/projects/bush-point-hydrophone"
+    ]
+  },
+  {
+    "question": "Who hosts the Port Townsend hydrophone?",
+    "expected": [
+      "/projects/port-townsend-hydrophone"
+    ]
+  },
+  {
+    "question": "How does ship noise affect orcas?",
+    "expected": [
+      "/projects/salish-sea-vessel-research"
+    ]
+  },
+  {
+    "question": "What was the cannon fire people heard on the hydrophone?",
+    "expected": [
+      "/blog/when-ships-go-bang-in-the-night-in-orca-habitat"
+    ]
+  },
+  {
+    "question": "Did navy sonar affect killer whales in Haro Strait?",
+    "expected": [
+      "/blog/canadian-sonar-in-us-critical-habitat",
+      "/blog/endangered-orcas-in-haro-strait-18-hours-after-sonar-use"
+    ]
+  },
+  {
+    "question": "How does Orcasound use AI to detect orca calls?",
+    "expected": [
+      "/projects/ai-for-orcas-open-bioacoustic-data-science"
+    ]
+  },
+  {
+    "question": "How does live audio get from the hydrophone to my headphones?",
+    "expected": [
+      "/blog/orcasounds-new-live-audio-solution-from-hydrophone-to-headphone-with-a-raspberry-pi-computer-and-hls-dash-streaming-software"
+    ]
+  },
+  {
+    "question": "How can students get involved through Google Summer of Code?",
+    "expected": [
+      "/projects/google-summer-of-code-open-source-software-for-students-orcas",
+      "/blog/orcasound-becomes-host-for-google-summer-of-code-students",
+      "/blog/orcasounds-2nd-year-with-google-summer-of-code"
+    ]
+  },
+  {
+    "question": "What happened to J35 and her calf?",
+    "expected": []
+  },
+  {
+    "question": "How much does a whale watching tour cost?",
+    "expected": []
+  }
+]

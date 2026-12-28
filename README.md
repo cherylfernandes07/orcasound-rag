@@ -6,7 +6,7 @@ Question answering over Orcasound's blog posts and projects, using retrieval-aug
 
 - [x] Chunk the exported documents
 - [x] Embed the chunks and load them into Neon
-- [ ] Test retrieval in a notebook
+- [x] Test retrieval in a notebook
 - [ ] Generate answers with an LLM
 - [ ] Serve answers with FastAPI
 
@@ -43,6 +43,15 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
    ```
 
    This creates the `chunks` table if needed and replaces everything in it.
+
+## Trying the search
+
+- Open `notebooks/explore.ipynb` and select the `.venv` kernel to ask questions and read the chunks that come back.
+- Run the test questions in `eval/questions.json`:
+
+  ```sh
+  uv run python -m rag.evaluate
+  ```
 
 ## Updating
 
