@@ -16,7 +16,7 @@ from rag.config import (
     ANSWER_OUTPUT_PRICE,
     require_env,
 )
-from rag.retrieval import search
+from rag.retrieval import search_with_page
 
 SYSTEM_PROMPT = """\
 You answer questions from visitors to Orcasound, a network of underwater microphones \
@@ -95,9 +95,9 @@ def request_cost(usage):
     ) / 1_000_000
 
 
-def answer(question, k=5):
+def answer(question):
     """Return the answer, whether the sources contained one, and the pages it cites."""
-    pages = group_by_page(search(question, k))
+    pages = group_by_page(search_with_page(question))
     client = Anthropic(api_key=require_env("ANTHROPIC_API_KEY"))
     try:
         response = client.beta.messages.parse(
@@ -135,13 +135,16 @@ def answer(question, k=5):
     }
 
 
-def main():
-    if len(sys.argv) < 2:
-        raise SystemExit('Usage: uv run python -m rag.llm "your question"')
-    result = answer(" ".join(sys.argv[1:]))
+def print_answer(result):
     print(result["answer"])
     for source in result["sources"]:
         print(f"\n[{source['number']}] {source['title']} ({source['publishedAt']})\n    {source['url']}")
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit('Usage: uv run python -m rag.llm "your question"')
+    print_answer(answer(" ".join(sys.argv[1:])))
 
 
 if __name__ == "__main__":

@@ -17,21 +17,56 @@ SEARCH_SQL = """
 """
 
 
+# The rest of a page, given the chunks already found.
+PAGE_SQL = """
+    SELECT id, text, metadata, 1 - (embedding <=> %(vector)s) AS score
+    FROM chunks
+    WHERE document_id = %(document_id)s AND id <> ALL(%(found_ids)s)
+    ORDER BY (metadata->>'chunkIndex')::int
+"""
+
+
+def connect():
+    conn = psycopg.connect(require_env("DATABASE_URL"), row_factory=dict_row)
+    register_vector(conn)
+    return conn
+
+
+def to_result(row):
+    return {
+        "id": row["id"],
+        "score": row["score"],
+        "title": row["metadata"]["title"],
+        "path": row["metadata"]["url"],
+        "url": SITE_URL + row["metadata"]["url"],
+        "text": row["text"],
+        "metadata": row["metadata"],
+    }
+
+
 def search(question, k=5):
     """Return the k closest chunks, best first."""
     vector = Vector(embed_text(question))
-    with psycopg.connect(require_env("DATABASE_URL"), row_factory=dict_row) as conn:
-        register_vector(conn)
+    with connect() as conn:
         rows = conn.execute(SEARCH_SQL, {"vector": vector, "k": k}).fetchall()
-    return [
-        {
-            "id": row["id"],
-            "score": row["score"],
-            "title": row["metadata"]["title"],
-            "path": row["metadata"]["url"],
-            "url": SITE_URL + row["metadata"]["url"],
-            "text": row["text"],
-            "metadata": row["metadata"],
-        }
-        for row in rows
-    ]
+    return [to_result(row) for row in rows]
+
+
+def search_with_page(question, k=8, max_page_chunks=6):
+    """Return the k closest chunks, plus the rest of the best-matching page if it is short.
+
+    A post's conclusion often doesn't resemble the question, so search alone can miss it.
+    """
+    vector = Vector(embed_text(question))
+    with connect() as conn:
+        rows = conn.execute(SEARCH_SQL, {"vector": vector, "k": k}).fetchall()
+        if rows and rows[0]["metadata"]["chunkCount"] <= max_page_chunks:
+            rows += conn.execute(
+                PAGE_SQL,
+                {
+                    "vector": vector,
+                    "document_id": rows[0]["metadata"]["documentId"],
+                    "found_ids": [row["id"] for row in rows],
+                },
+            ).fetchall()
+    return [to_result(row) for row in rows]

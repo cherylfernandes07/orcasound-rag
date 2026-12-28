@@ -46,7 +46,7 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
 
 ## Trying the search
 
-- Open `notebooks/explore.ipynb` and select the `.venv` kernel to ask questions and read the chunks that come back.
+- Open `notebooks/explore.ipynb` and select the `.venv` kernel to ask Claude questions (about 2 cents each) and read the chunks behind the answers.
 - Run the test questions in `eval/questions.json`:
 
   ```sh

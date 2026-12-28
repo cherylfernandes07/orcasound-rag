@@ -9,11 +9,11 @@ Done:
 - `rag/chunk.py`: turns `data/chunks-input.json` into `data/chunks.json` (111 documents, 266 chunks, largest 3,854 characters). Ported from a JavaScript version, with identical output.
 - `schema.sql`, `rag/config.py`, `rag/embed.py`, `ingest/load.py`: embed the chunks and load them into Neon (266 rows loaded).
 - `rag/retrieval.py`, `rag/evaluate.py`, `eval/questions.json`, `notebooks/explore.ipynb`: search and test it. The expected page is in the top 5 for 18 of 19 questions; the miss ("How does ship noise affect orcas?") returns other pages that do answer it.
-- `rag/llm.py`: `answer(question)`. On 2026-12-28 `--answers` gave 24/24 answered or declined as expected, at $0.0127 per question on average ($0.021 highest).
+- `rag/llm.py`: `answer(question)`, using `search_with_page()`: the top 8 chunks, plus the rest of the best page if it has 6 chunks or fewer. On 2026-12-28 `--answers` gave 24/24 answered or declined as expected, at $0.018 per question on average ($0.029 highest). With the top 5 chunks alone it cost $0.013, but missed conclusions (cannon fire, navy sonar).
 
-Known gap: some answers are incomplete because the chunk with the conclusion isn't retrieved. "What was the cannon fire...?" finds the right page, but its conclusion (`...#4`) isn't even in the top 40. The sonar question's second page ranks 6th, just outside the top 5.
+`--answers` only checks whether Claude answered, not whether the answer is complete, so read the answers after changing retrieval or the prompt.
 
-Next: fix that gap, then the API (step 5 below).
+Next: the API (step 5 below).
 
 ## Commands
 

@@ -50,13 +50,13 @@ def print_report(report):
         print(f"      {top['score']:.3f}         {item['question']} -> {top['title']}")
 
 
-def evaluate_answers(k=5):
+def evaluate_answers():
     """Have Claude answer every question. Read the answers too: this can't check their facts."""
 
     def run(item):
         # One failure shouldn't lose the answers already paid for.
         try:
-            return {**item, **answer(item["question"], k)}
+            return {**item, **answer(item["question"])}
         except (AnswerError, APIError) as error:
             return {**item, "error": f"{type(error).__name__}: {error}"}
 
