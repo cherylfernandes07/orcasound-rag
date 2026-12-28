@@ -20,7 +20,7 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
    uv sync
    ```
 
-2. Create your `.env` file, then fill in `DATABASE_URL` (from [Neon](https://console.neon.tech)) and `OPENAI_API_KEY`:
+2. Create your `.env` file, then fill in `DATABASE_URL` (from [Neon](https://console.neon.tech)), `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`:
 
    ```sh
    cp .env.example .env
@@ -55,8 +55,6 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
 
 ## Asking questions
 
-Add `ANTHROPIC_API_KEY` to `.env`, then:
-
 ```sh
 uv run python -m rag.llm "Who was Ruffles?"
 ```
@@ -65,19 +63,31 @@ To have Claude answer every test question, run `uv run python -m rag.evaluate --
 
 ## Running the API
 
-```sh
-uv run fastapi dev api/main.py
-```
+The API is in `api/main.py`. Finish the setup first, and make sure `.env` has `DATABASE_URL`, `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`. The server won't start without all three.
 
-Then open http://127.0.0.1:8000/docs to try `POST /ask`, or run:
+1. From the project folder, start the server:
 
-```sh
-curl http://127.0.0.1:8000/ask -H "Content-Type: application/json" -d '{"question": "Who was Ruffles?"}'
-```
+   ```sh
+   uv run fastapi dev api/main.py
+   ```
+
+   Don't use `python api/main.py`: it exits without starting a server.
+
+2. Open http://127.0.0.1:8000/docs, choose **POST /ask**, then **Try it out**. Enter a question and click **Execute**.
+
+   Or, from a second terminal:
+
+   ```sh
+   curl http://127.0.0.1:8000/ask -H "Content-Type: application/json" -d '{"question": "Who was Ruffles?"}'
+   ```
+
+3. Press **Ctrl+C** in the first terminal to stop the server.
+
+The server restarts by itself when you edit the code. If port 8000 is in use, add `--port 8001` to the command and use that port in the addresses.
 
 Each question costs about 2 cents. The API has no login or limit per visitor yet, so don't make it public.
 
-Run the API tests, which are free, with `uv run pytest`.
+To run the API tests, which are free, use `uv run pytest`.
 
 ## Updating
 
