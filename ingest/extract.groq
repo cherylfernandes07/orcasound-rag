@@ -1,0 +1,49 @@
+*[
+  _type in ["blogPost", "project"]
+  && defined(slug.current)
+  && defined(publishedAt)
+  && publishedAt <= now()
+  && _id != "fb8ec34c-3b43-4615-a6b0-2f16d623633b"
+  && !(_id in path("drafts.**"))
+] | order(publishedAt desc) {
+  _id,
+  _type,
+  _updatedAt,
+  title,
+  "slug": slug.current,
+  "url": select(
+    _type == "blogPost" => "/blog/" + slug.current,
+    _type == "project"  => "/projects/" + slug.current
+  ),
+  publishedAt,
+  excerpt,
+  "authors": authors[]->name,
+  "topics": coalesce(tags, categories, []),
+  "coverAlt": featuredImage.alt,
+  "blocks": body[]{
+    _key,
+    _type,
+    _type == "block" => {
+      style,
+      listItem,
+      "text": pt::text(@),
+      "links": markDefs[_type == "link"].href
+    },
+    _type == "image" => {
+      alt,
+      caption,
+      "url": asset->url
+    },
+    _type == "gallery" => {
+      "images": images[]{ alt, caption, "url": asset->url }
+    },
+    _type == "dataTable" => {
+      headerRow,
+      "rows": rows[].cells
+    },
+    _type == "collapsible" => {
+      title,
+      "text": pt::text(body)
+    }
+  }
+}
