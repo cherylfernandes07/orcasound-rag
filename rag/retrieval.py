@@ -27,7 +27,9 @@ PAGE_SQL = """
 
 
 def connect():
-    conn = psycopg.connect(require_env("DATABASE_URL"), row_factory=dict_row)
+    conn = psycopg.connect(
+        require_env("DATABASE_URL"), row_factory=dict_row, connect_timeout=10
+    )
     register_vector(conn)
     return conn
 

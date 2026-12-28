@@ -7,8 +7,8 @@ Question answering over Orcasound's blog posts and projects, using retrieval-aug
 - [x] Chunk the exported documents
 - [x] Embed the chunks and load them into Neon
 - [x] Test retrieval in a notebook
-- [ ] Generate answers with an LLM
-- [ ] Serve answers with FastAPI
+- [x] Generate answers with an LLM
+- [x] Serve answers with FastAPI (local only)
 
 ## Setup
 
@@ -62,6 +62,22 @@ uv run python -m rag.llm "Who was Ruffles?"
 ```
 
 To have Claude answer every test question, run `uv run python -m rag.evaluate --answers`. This makes one paid request per question.
+
+## Running the API
+
+```sh
+uv run fastapi dev api/main.py
+```
+
+Then open http://127.0.0.1:8000/docs to try `POST /ask`, or run:
+
+```sh
+curl http://127.0.0.1:8000/ask -H "Content-Type: application/json" -d '{"question": "Who was Ruffles?"}'
+```
+
+Each question costs about 2 cents. The API has no login or limit per visitor yet, so don't make it public.
+
+Run the API tests, which are free, with `uv run pytest`.
 
 ## Updating
 

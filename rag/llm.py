@@ -98,7 +98,7 @@ def request_cost(usage):
 def answer(question):
     """Return the answer, whether the sources contained one, and the pages it cites."""
     pages = group_by_page(search_with_page(question))
-    client = Anthropic(api_key=require_env("ANTHROPIC_API_KEY"))
+    client = Anthropic(api_key=require_env("ANTHROPIC_API_KEY"), timeout=60)
     try:
         response = client.beta.messages.parse(
             model=ANSWER_MODEL,

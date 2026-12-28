@@ -10,7 +10,7 @@ BATCH_SIZE = 100
 
 def embed_texts(texts):
     """Return one vector per text, in the same order."""
-    client = OpenAI(api_key=require_env("OPENAI_API_KEY"))
+    client = OpenAI(api_key=require_env("OPENAI_API_KEY"), timeout=30)
     vectors = []
     for start in range(0, len(texts), BATCH_SIZE):
         response = client.embeddings.create(

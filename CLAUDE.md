@@ -12,8 +12,9 @@ Done:
 - `rag/llm.py`: `answer(question)`, using `search_with_page()`: the top 8 chunks, plus the rest of the best page if it has 6 chunks or fewer. On 2026-12-28 `--answers` gave 24/24 answered or declined as expected, at $0.018 per question on average ($0.029 highest). With the top 5 chunks alone it cost $0.013, but missed conclusions (cannon fire, navy sonar).
 
 `--answers` only checks whether Claude answered, not whether the answer is complete, so read the answers after changing retrieval or the prompt.
+- `api/main.py`: `POST /ask`, local only, with free tests in `tests/test_api.py`. Tested with a stand-in for Claude, not yet with the real one.
 
-Next: the API (step 5 below).
+Next: before going public, add a limit per visitor, connection pooling and hosting. Also being considered: logging unanswered questions, scheduled updates, follow-up questions.
 
 ## Commands
 
@@ -22,6 +23,8 @@ Next: the API (step 5 below).
 - `uv run python -m ingest.load`: re-embed all chunks and replace the Neon table's contents
 - `uv run python -m rag.evaluate`: run the test questions through search; add `--answers` to have Claude answer them (costs money)
 - `uv run python -m rag.llm "question"`: answer one question
+- `uv run fastapi dev api/main.py`: run the API at http://127.0.0.1:8000
+- `uv run pytest`: run the API tests (free, no network)
 
 ## Planned structure
 
@@ -31,7 +34,7 @@ Shared logic lives in `rag/`. The notebook, loader and API import from it, so do
 - `ingest/`: `extract.groq`, `load.py` (exist)
 - `notebooks/explore.ipynb` (exists): try questions and inspect the retrieved chunks
 - `eval/questions.json` (exists): test questions and the pages that should come back
-- `api/main.py`: FastAPI, `POST /ask`
+- `api/main.py` (exists): FastAPI, `POST /ask`
 - `schema.sql` (exists): Neon table, applied by the loader
 
 ## Build order
@@ -40,7 +43,7 @@ Shared logic lives in `rag/`. The notebook, loader and API import from it, so do
 2. `schema.sql`, `rag/embed.py`, `ingest/load.py`: embed the chunks and load them into Neon with pgvector (done)
 3. `rag/retrieval.py` and the notebook: test 15-20 real questions before adding an LLM (done)
 4. `rag/llm.py`: answer only from the retrieved chunks, with links, or say it doesn't know
-5. `api/main.py`: a thin layer over `rag/`
+5. `api/main.py`: a thin layer over `rag/` (done, local only)
 
 Possible later: keyword search alongside vectors (for names like "J59"; J35 is not in the content), a chat UI, automatic re-syncing.
 
