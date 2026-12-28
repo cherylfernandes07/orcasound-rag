@@ -9,21 +9,25 @@ Done:
 - `rag/chunk.py`: turns `data/chunks-input.json` into `data/chunks.json` (111 documents, 266 chunks, largest 3,854 characters). Ported from a JavaScript version, with identical output.
 - `schema.sql`, `rag/config.py`, `rag/embed.py`, `ingest/load.py`: embed the chunks and load them into Neon (266 rows loaded).
 - `rag/retrieval.py`, `rag/evaluate.py`, `eval/questions.json`, `notebooks/explore.ipynb`: search and test it. The expected page is in the top 5 for 18 of 19 questions; the miss ("How does ship noise affect orcas?") returns other pages that do answer it.
+- `rag/llm.py`: `answer(question)`. On 2026-12-28 `--answers` gave 24/24 answered or declined as expected, at $0.0127 per question on average ($0.021 highest).
 
-Next: `rag/llm.py` (step 4 below).
+Known gap: some answers are incomplete because the chunk with the conclusion isn't retrieved. "What was the cannon fire...?" finds the right page, but its conclusion (`...#4`) isn't even in the top 40. The sonar question's second page ranks 6th, just outside the top 5.
+
+Next: fix that gap, then the API (step 5 below).
 
 ## Commands
 
 - `uv sync`: install (Python 3.12+)
 - `uv run python -m rag.chunk`: rebuild `data/chunks.json`
 - `uv run python -m ingest.load`: re-embed all chunks and replace the Neon table's contents
-- `uv run python -m rag.evaluate`: run the test questions
+- `uv run python -m rag.evaluate`: run the test questions through search; add `--answers` to have Claude answer them (costs money)
+- `uv run python -m rag.llm "question"`: answer one question
 
 ## Planned structure
 
 Shared logic lives in `rag/`. The notebook, loader and API import from it, so don't put reusable logic in notebook cells. Create files when their step is reached.
 
-- `rag/`: `chunk.py`, `config.py`, `embed.py`, `retrieval.py`, `evaluate.py` (exist), `llm.py`
+- `rag/`: `chunk.py`, `config.py`, `embed.py`, `retrieval.py`, `evaluate.py`, `llm.py` (exist)
 - `ingest/`: `extract.groq`, `load.py` (exist)
 - `notebooks/explore.ipynb` (exists): try questions and inspect the retrieved chunks
 - `eval/questions.json` (exists): test questions and the pages that should come back
@@ -44,13 +48,13 @@ Possible later: keyword search alongside vectors (for names like "J59"; J35 is n
 
 - Store vectors in Neon; serve with FastAPI; explore in a notebook first.
 - Embedding model: OpenAI `text-embedding-3-small` (1,536 dimensions), which sets the table's vector size.
+- LLM: Claude Sonnet 5.6 (`claude-sonnet-5-6`), set in `rag/config.py`.
 - `data/` is not committed. It is generated from Sanity.
 - Links are kept in `metadata.links`, not in the embedded text, where they were 31% of all characters.
 - Long blocks are split at sentences or newlines. There is no overlap between chunks; add it only if retrieval tests show a need.
 
 ## Still open: ask the user
 
-- LLM: a Claude Sonnet model was suggested, not confirmed.
 - Whether the GitHub repo will be public or private.
 - Whether this is a portfolio project or meant for the live Orcasound site.
 

@@ -124,5 +124,17 @@
   {
     "question": "How much does a whale watching tour cost?",
     "expected": []
+  },
+  {
+    "question": "What's the best pizza in Seattle?",
+    "expected": []
+  },
+  {
+    "question": "What happened to Keiko, the whale from Free Willy?",
+    "expected": []
+  },
+  {
+    "question": "How deep is the Port Townsend hydrophone?",
+    "expected": []
   }
 ]

@@ -11,6 +11,12 @@ DATA_DIR = ROOT_DIR / "data"
 EMBEDDING_MODEL = "text-embedding-3-small"
 EMBEDDING_DIMENSIONS = 1536  # must match the vector size in schema.sql
 
+ANSWER_MODEL = "claude-sonnet-5-6"
+# Dollars per million tokens for ANSWER_MODEL. Update these if the model or its price changes.
+ANSWER_INPUT_PRICE = 2.00
+ANSWER_OUTPUT_PRICE = 10.00
+ANSWER_EFFORT = "medium"  # how much Claude thinks: low, medium, high, xhigh or max
+
 # Metadata stores relative URLs such as /blog/...
 SITE_URL = "https://www.orcasound.net"
 

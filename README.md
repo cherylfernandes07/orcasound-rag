@@ -53,6 +53,16 @@ Do this once, after cloning. Requires [uv](https://docs.astral.sh/uv/).
   uv run python -m rag.evaluate
   ```
 
+## Asking questions
+
+Add `ANTHROPIC_API_KEY` to `.env`, then:
+
+```sh
+uv run python -m rag.llm "Who was Ruffles?"
+```
+
+To have Claude answer every test question, run `uv run python -m rag.evaluate --answers`. This makes one paid request per question.
+
 ## Updating
 
 The chunks and the database don't update on their own. Update them when:
